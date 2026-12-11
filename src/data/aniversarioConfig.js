@@ -194,7 +194,7 @@ export const CONFIG = {
     subtitulo: "Pequeñas notas pegadas con todo mi cariño",
     notas: [
       {
-        texto: "Tu risa contagiosa cuando algo te da mucha gracia.",
+        texto: "Tu risa contagiosa",
         color: "amarillo", // amarillo | rosa | durazno | lavanda
         inclinacion: "-1.5deg",
       },
@@ -204,22 +204,32 @@ export const CONFIG = {
         inclinacion: "1.8deg",
       },
       {
-        texto: "Que siempre tienes la canción perfecta para cada momento.",
+        texto: "Lo mucho que te esfuerzas cada dia y lo dedicada que eres.",
         color: "durazno",
         inclinacion: "-1deg",
       },
       {
-        texto: "Tus abrazos que reinician mi día por completo.",
+        texto: "Tus abrazos y besos que mejoran mi día.",
         color: "lavanda",
         inclinacion: "1.5deg",
       },
       {
-        texto: "La paz que siento cada vez que me tomas de la mano.",
+        texto: "Lo hermosa que te ves cuando duermes.",
         color: "amarillo",
         inclinacion: "2deg",
       },
       {
-        texto: "Tu forma tan única y hermosa de ver la vida.",
+        texto: "La paz que siento cuando estoy contigo.",
+        color: "amarillo",
+        inclinacion: "2deg",
+      },
+      {
+        texto: "Tu forma tan única y hermosa de ser.",
+        color: "rosa",
+        inclinacion: "-2deg",
+      },
+      {
+        texto: "Lo hermosa que eres, eres bellísima, preciosa, la mas linda, quiero verte a ti y solo ti.",
         color: "rosa",
         inclinacion: "-2deg",
       },
