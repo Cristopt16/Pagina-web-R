@@ -551,20 +551,58 @@ body {
 }
 
 /* =========================================
-   5. GALERÍA POLAROID
+   5. GALERÍA POLAROID COLGADA (HILO + CLIP)
    ========================================= */
 .polaroid-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px 14px;
+  gap: 10px 16px;
+  align-items: start;
+}
+
+.polaroid-hang-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.polaroid-string {
+  width: 1.5px;
+  background: var(--carbon);
+  opacity: 0.75;
+}
+
+.binder-clip {
+  position: relative;
+  width: 24px;
+  height: 12px;
+  background: var(--carbon);
+  border-radius: 2px;
+  margin-bottom: -5px;
+  z-index: 5;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.binder-clip::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #666;
+  border-radius: 50% 50% 0 0;
+  border-bottom: none;
 }
 
 .polaroid-card {
   position: relative;
+  width: 100%;
   background: #fff;
-  padding: 10px 10px 16px;
+  padding: 9px 9px 26px;
   border: 1px solid rgba(30, 30, 30, 0.12);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }

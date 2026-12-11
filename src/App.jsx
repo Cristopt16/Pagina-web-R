@@ -77,7 +77,12 @@ export function App() {
       const nuevoEstado = !reproduciendo;
       setReproduciendo(nuevoEstado);
       if (audioRef.current && cancion.audioUrl) {
-        nuevoEstado ? audioRef.current.play() : audioRef.current.pause();
+        if (!audioRef.current.getAttribute("src")) {
+          audioRef.current.src = cancion.audioUrl;
+        }
+        nuevoEstado
+          ? audioRef.current.play().catch(() => {})
+          : audioRef.current.pause();
       }
       return;
     }
@@ -89,6 +94,8 @@ export function App() {
       if (cancion.audioUrl) {
         audioRef.current.src = cancion.audioUrl;
         audioRef.current.play().catch(() => {});
+      } else {
+        audioRef.current.removeAttribute("src");
       }
     }
   };
@@ -266,32 +273,33 @@ export function App() {
 
         <div className="polaroid-grid">
           {CONFIG.recuerdos.fotos.map((foto) => (
-            <div
-              key={foto.id}
-              className="polaroid-card"
-              style={{ transform: `rotate(${foto.inclinacion})` }}
-              onClick={() => setFotoAmpliada(foto)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setFotoAmpliada(foto);
-              }}
-            >
+            <div key={foto.id} className="polaroid-hang-wrap">
               <div
-                className={`washi-tape washi-${foto.cintaColor || "vino"}`}
-                style={{
-                  top: "-10px",
-                  left: "50%",
-                  transform: "translateX(-50%) rotate(-2deg)",
+                className="polaroid-string"
+                style={{ height: foto.largoHilo || "28px" }}
+                aria-hidden="true"
+              />
+              <div className="binder-clip" aria-hidden="true" />
+              <div
+                className="polaroid-card"
+                style={{ transform: `rotate(${foto.inclinacion})` }}
+                onClick={() => setFotoAmpliada(foto)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") setFotoAmpliada(foto);
                 }}
-              />
-              <img
-                src={foto.imagen}
-                alt={foto.descripcion}
-                className="polaroid-img"
-                loading="lazy"
-              />
-              <p className="polaroid-caption">{foto.descripcion}</p>
+              >
+                <img
+                  src={foto.imagen}
+                  alt={foto.descripcion || `Recuerdo ${foto.id}`}
+                  className="polaroid-img"
+                  loading="lazy"
+                />
+                {foto.descripcion && (
+                  <p className="polaroid-caption">{foto.descripcion}</p>
+                )}
+              </div>
             </div>
           ))}
         </div>
