@@ -1,0 +1,767 @@
+:root {
+  --vino: #8b1e24;
+  --vino-oscuro: #681318;
+  --carbon: #1e1e1e;
+  --dorado: #c59b27;
+  --dorado-suave: #e4cc7a;
+  --crema: #faf6ee;
+  --papel: #fffdf8;
+  --tinta: #2a2421;
+  --tinta-suave: #5f534c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: var(--tinta);
+  background-color: var(--crema);
+  /* Textura de papel crema con patrón sutil de puntos y cuadrícula tenue */
+  background-image:
+    radial-gradient(rgba(139, 30, 36, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(197, 155, 39, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 155, 39, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px, 44px 44px, 44px 44px;
+  min-height: 100vh;
+  padding-bottom: 92px; /* Espacio para el mini-reproductor flotante */
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-rock {
+  font-family: "Playfair Display", serif;
+}
+
+.font-manuscrita {
+  font-family: "Caveat", cursive;
+}
+
+.font-clean {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Contenedor principal mobile-first */
+.scrapbook-container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+/* Títulos de sección */
+.section-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--vino);
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  font-family: "Caveat", cursive;
+  font-size: 1.25rem;
+  color: var(--tinta-suave);
+  margin-top: 4px;
+}
+
+/* =========================================
+   1. HERO TIPO PASE VIP / TICKET CONCIERTO
+   ========================================= */
+.vip-ticket {
+  position: relative;
+  background: linear-gradient(145deg, #fffdf9 0%, #f5ecdc 100%);
+  border: 2px solid var(--carbon);
+  border-radius: 14px;
+  padding: 24px 20px 22px;
+  box-shadow: 0 10px 24px rgba(30, 30, 30, 0.12), 4px 4px 0 var(--vino);
+  text-align: center;
+  overflow: hidden;
+}
+
+.vip-ticket::before,
+.vip-ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  background-color: var(--crema);
+  border: 2px solid var(--carbon);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.vip-ticket::before {
+  left: -13px;
+}
+
+.vip-ticket::after {
+  right: -13px;
+}
+
+.vip-badge {
+  display: inline-block;
+  border: 1.5px dashed var(--vino);
+  color: var(--vino);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  background: rgba(139, 30, 36, 0.05);
+}
+
+.vip-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  font-weight: 800;
+  color: var(--carbon);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.vip-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--vino);
+}
+
+.vip-subtitle {
+  font-family: "Caveat", cursive;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: var(--tinta-suave);
+  max-width: 480px;
+  margin: 0 auto 16px;
+}
+
+.vip-stub {
+  border-top: 2px dashed rgba(30, 30, 30, 0.25);
+  padding-top: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--dorado);
+  text-transform: uppercase;
+}
+
+/* =========================================
+   CINTA ADHESIVA Y CHINCHETA
+   ========================================= */
+.washi-tape {
+  position: absolute;
+  height: 22px;
+  width: 88px;
+  background: rgba(197, 155, 39, 0.35);
+  border-left: 1px dotted rgba(255, 255, 255, 0.6);
+  border-right: 1px dotted rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(1px);
+  z-index: 3;
+}
+
+.washi-vino {
+  background: rgba(139, 30, 36, 0.28);
+}
+
+.washi-dorado {
+  background: rgba(197, 155, 39, 0.35);
+}
+
+.washi-crema {
+  background: rgba(226, 212, 183, 0.65);
+}
+
+.pushpin {
+  position: absolute;
+  top: -10px;
+  right: 22px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6454d, var(--vino));
+  border: 2px solid var(--carbon);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
+  z-index: 4;
+}
+
+/* =========================================
+   2. CONTADOR EN VIVO
+   ========================================= */
+.counter-card {
+  position: relative;
+  background: var(--papel);
+  border: 1px solid rgba(30, 30, 30, 0.14);
+  border-radius: 10px;
+  padding: 28px 16px 22px;
+  box-shadow: 0 8px 20px rgba(30, 30, 30, 0.08);
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.counter-box {
+  background: var(--carbon);
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 4px;
+  text-align: center;
+  border-bottom: 3px solid var(--dorado);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.counter-number {
+  display: block;
+  font-size: clamp(1.2rem, 4.5vw, 1.65rem);
+  font-weight: 700;
+  color: #fffdf8;
+  line-height: 1.1;
+}
+
+.counter-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dorado-suave);
+  margin-top: 4px;
+}
+
+.counter-quote {
+  border: 1.5px dashed var(--vino);
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 1.35rem;
+  color: var(--vino);
+  background: rgba(139, 30, 36, 0.03);
+}
+
+/* =========================================
+   3. SOBRE INTERACTIVO Y CARTA MODAL
+   ========================================= */
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 205px;
+  background: linear-gradient(160deg, #9b262d 0%, var(--vino) 100%);
+  border-radius: 10px;
+  box-shadow: 0 12px 24px rgba(139, 30, 36, 0.25);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  border: 2px solid var(--carbon);
+}
+
+.envelope-wrapper:hover .envelope-card,
+.envelope-wrapper:active .envelope-card {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 16px 30px rgba(139, 30, 36, 0.32);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 112px;
+  background: linear-gradient(180deg, #b5323a 0%, #8b1e24 100%);
+  clip-path: polygon(0 0, 50% 85%, 100% 0);
+  border-bottom: 2px solid rgba(30, 30, 30, 0.35);
+  z-index: 2;
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #e7c666, var(--dorado));
+  border: 2px solid var(--carbon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--carbon);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+  z-index: 3;
+}
+
+.envelope-hint {
+  position: relative;
+  z-index: 2;
+  color: #fffdf8;
+  font-family: "Caveat", cursive;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Modal de la carta (hoja de cuaderno rayada) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 15, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.22s ease-out;
+}
+
+.letter-paper {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: #fffdf7;
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(139, 30, 36, 0.14) 32px);
+  background-size: 100% 32px;
+  border-radius: 12px;
+  border: 2px solid var(--carbon);
+  padding: 28px 22px 28px 34px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+  animation: slideUp 0.28s ease-out;
+}
+
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 2px;
+  background: rgba(197, 155, 39, 0.38);
+}
+
+.modal-close-btn {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--carbon);
+  background: var(--crema);
+  color: var(--carbon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.letter-heading {
+  font-family: "Playfair Display", serif;
+  font-size: 1.45rem;
+  color: var(--vino);
+  margin-bottom: 4px;
+}
+
+.letter-date {
+  font-family: "Caveat", cursive;
+  font-size: 1.1rem;
+  color: var(--tinta-suave);
+  margin-bottom: 18px;
+}
+
+.letter-body p {
+  font-family: "Caveat", cursive;
+  font-size: 1.38rem;
+  line-height: 32px;
+  color: var(--tinta);
+  margin-bottom: 16px;
+}
+
+.letter-sign {
+  margin-top: 20px;
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+  color: var(--vino);
+  font-weight: 700;
+}
+
+/* =========================================
+   4. CANCIONES DEDICADAS (VINILOS)
+   ========================================= */
+.songs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vinyl-card {
+  background: var(--papel);
+  border: 1.5px solid rgba(30, 30, 30, 0.16);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  box-shadow: 0 6px 16px rgba(30, 30, 30, 0.08);
+}
+
+.vinyl-art-wrap {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.vinyl-disc {
+  position: absolute;
+  top: 4px;
+  right: -18px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--dorado) 0 11px,
+    var(--carbon) 12px 14px,
+    #2b2b2b 15px 24px,
+    #181818 25px 34px,
+    #2e2e2e 35px 100%
+  );
+  border: 2px solid #000;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.vinyl-disc.spinning {
+  animation: spin 3.2s linear infinite;
+}
+
+.vinyl-cover {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1.5px solid var(--carbon);
+  z-index: 2;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.22);
+}
+
+.vinyl-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vinyl-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--carbon);
+}
+
+.vinyl-artist {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--vino);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.vinyl-note {
+  font-family: "Caveat", cursive;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--tinta-suave);
+  margin-bottom: 10px;
+}
+
+.vinyl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-rock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1.5px solid var(--carbon);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-rock:active {
+  transform: scale(0.97);
+}
+
+.btn-rock-primary {
+  background: var(--vino);
+  color: #fff;
+}
+
+.btn-rock-outline {
+  background: var(--crema);
+  color: var(--carbon);
+}
+
+/* =========================================
+   5. GALERÍA POLAROID
+   ========================================= */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 14px;
+}
+
+.polaroid-card {
+  position: relative;
+  background: #fff;
+  padding: 10px 10px 16px;
+  border: 1px solid rgba(30, 30, 30, 0.12);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) scale(1.03) !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  z-index: 4;
+}
+
+.polaroid-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.polaroid-caption {
+  font-family: "Caveat", cursive;
+  font-size: 1.15rem;
+  text-align: center;
+  color: var(--tinta);
+  margin-top: 10px;
+  line-height: 1.2;
+}
+
+/* Modal Polaroid ampliada */
+.polaroid-modal-card {
+  background: #fff;
+  padding: 14px 14px 22px;
+  border-radius: 6px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+  animation: slideUp 0.24s ease-out;
+  position: relative;
+}
+
+.polaroid-modal-img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* =========================================
+   6. NOTAS ADHESIVAS (POST-IT)
+   ========================================= */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 12px;
+}
+
+.sticky-note {
+  position: relative;
+  padding: 22px 14px 16px;
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+  font-family: "Caveat", cursive;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--tinta);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.note-amarillo {
+  background-color: #fff6c3;
+}
+.note-rosa {
+  background-color: #fde2e4;
+}
+.note-durazno {
+  background-color: #ffead0;
+}
+.note-lavanda {
+  background-color: #ebe4ff;
+}
+
+/* =========================================
+   MINI-REPRODUCTOR FLOTANTE INFERIOR
+   ========================================= */
+.mini-player {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 648px;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border: 1.5px solid var(--dorado);
+  border-radius: 999px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  z-index: 40;
+}
+
+.mini-disc {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--dorado);
+  flex-shrink: 0;
+}
+
+.mini-disc.spinning {
+  animation: spin 4s linear infinite;
+}
+
+.mini-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-artist {
+  font-size: 0.7rem;
+  color: var(--dorado-suave);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--vino);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.footer-text {
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 1.15rem;
+  color: var(--tinta-suave);
+  padding-top: 8px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .counter-grid {
+    gap: 5px;
+  }
+  .counter-box {
+    padding: 8px 2px;
+  }
+  .polaroid-grid,
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+}
