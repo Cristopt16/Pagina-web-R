@@ -238,6 +238,6 @@ export const CONFIG = {
 
   // 8. PIE DE PÁGINA
   footer: {
-    texto: "Hecho con amor, música y papel digital • Feliz Aniversario",
+    texto: "Hecho con amor de tu ingeniero favorito, Feliz Aniversario mi amor",
   },
 };
