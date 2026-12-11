@@ -11,7 +11,7 @@
 export const CONFIG = {
   // 1. FECHA DE INICIO DE LA RELACIÓN (Formato: YYYY-MM-DDTHH:MM:SS)
   // Ejemplo: "2023-11-18T19:30:00"
-  fechaInicio: "2026-09-18T20:00:00",
+  fechaInicio: "2026-09-11T20:20:00-05:00",
 
   // 2. ENCABEZADO / PASE VIP (HERO)
   hero: {
